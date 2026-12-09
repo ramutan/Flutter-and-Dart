@@ -33,7 +33,17 @@ class _MyHomePageState extends State<MyHomePage> {
 
   void _incrementCounter() {
     setState(() {
-      _counter++;
+      if (_counter >= 20) {
+        _counter = 0; // reset after reaching 20
+      } else {
+        _counter++;
+      }
+    });
+  }
+
+  void _resetCounter() {
+    setState(() {
+      _counter = 0;
     });
   }
 
@@ -45,19 +55,28 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text(widget.title),
       ),
       body: Center(
-        child: Column(
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: .center,
+            children: [
+              const Text('You have pushed the button this many times:'),
+              Text(
+                '$_counter',
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              const SizedBox(height: 12),
 
-            // FOR LOOP: builds one Text widget per button press
-            for (int i = 1; i <= _counter; i++)
-              Text('Loop item $i', style: const TextStyle(fontSize: 18)),
-          ],
+              // FOR LOOP: shows 1 up to the current count (max 20)
+              for (int i = 1; i <= _counter; i++)
+                Text('Count: $i', style: const TextStyle(fontSize: 18)),
+
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: _resetCounter,
+                child: const Text('Reset'),
+              ),
+            ],
+          ),
         ),
       ),
       floatingActionButton: FloatingActionButton(
