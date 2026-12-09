@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  runApp(const MyApp());
+  for (int i = 1; i <= 5; i++) {
+    print('Count: $i');
+  }
 }
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
