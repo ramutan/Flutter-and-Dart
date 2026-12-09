@@ -34,9 +34,16 @@ class _MyHomePageState extends State<MyHomePage> {
   void _incrementCounter() {
     setState(() {
       if (_counter >= 20) {
-        _counter = 0; // reset after reaching 20
+        _counter = 0;
+        print('--- Reset to 0 ---');
       } else {
         _counter++;
+
+        // FOR LOOP: prints 1 up to the current count in the console
+        print('--- Button pressed, counting to $_counter ---');
+        for (int i = 1; i <= _counter; i++) {
+          print('Count: $i');
+        }
       }
     });
   }
@@ -45,6 +52,7 @@ class _MyHomePageState extends State<MyHomePage> {
     setState(() {
       _counter = 0;
     });
+    print('--- Reset to 0 ---');
   }
 
   @override
@@ -55,28 +63,20 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text(widget.title),
       ),
       body: Center(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: .center,
-            children: [
-              const Text('You have pushed the button this many times:'),
-              Text(
-                '$_counter',
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 12),
-
-              // FOR LOOP: shows 1 up to the current count (max 20)
-              for (int i = 1; i <= _counter; i++)
-                Text('Count: $i', style: const TextStyle(fontSize: 18)),
-
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: _resetCounter,
-                child: const Text('Reset'),
-              ),
-            ],
-          ),
+        child: Column(
+          mainAxisAlignment: .center,
+          children: [
+            const Text('You have pushed the button this many times:'),
+            Text(
+              '$_counter',
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: _resetCounter,
+              child: const Text('Reset'),
+            ),
+          ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
